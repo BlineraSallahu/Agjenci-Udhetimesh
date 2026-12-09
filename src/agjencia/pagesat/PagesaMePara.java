@@ -1,5 +1,6 @@
 package agjencia.pagesat;
 
+import agjencia.agjencia.PagesaInterface;
 import agjencia.rezervimet.Rezervimi;
 
 public class PagesaMePara extends Pagesa implements PagesaInterface {
