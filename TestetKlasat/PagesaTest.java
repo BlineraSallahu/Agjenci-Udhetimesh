@@ -1,7 +1,7 @@
 import agjencia.hotelet.Hoteli;
 import agjencia.klientet.Klienti;
 import agjencia.pagesat.Pagesa;
-import agjencia.pagesat.PagesaInterface;
+import agjencia.agjencia.PagesaInterface;
 import agjencia.pagesat.PagesaMeKarte;
 import agjencia.pagesat.PagesaMePara;
 import agjencia.rezervimet.Rezervimi;
