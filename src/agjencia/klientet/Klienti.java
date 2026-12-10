@@ -1,4 +1,7 @@
+
 package agjencia.klientet;
+
+import agjencia.exceptions.TeDhenatGabimException;
 
 public class Klienti {
     // Atributet private per enkapsulimin e te dhenave
@@ -9,20 +12,22 @@ public class Klienti {
 
     // Konstruktori me validim
     public Klienti(String idKlienti, String emri, String mbiemri, String email) {
-        // Kontrollohet nese fushat per tekst jane te zbrazeta
-        if (idKlienti == null || idKlienti.trim().isEmpty()) throw new IllegalArgumentException("ID nuk mund të jetë e zbrazet.");
-        if (emri == null || emri.trim().isEmpty()) throw new IllegalArgumentException("Emri nuk mund te jete i zbrazet.");
-        if (mbiemri == null || mbiemri.trim().isEmpty()) throw new IllegalArgumentException("Mbiemri nuk mund te jetë i zbrazet.");
 
-        // Kontrolli i formatit baze te email-it
-        if (email == null || !email.contains("@")) throw new IllegalArgumentException("Email-i nuk është valid.");
+        if (idKlienti == null || idKlienti.trim().isEmpty())
+            throw new TeDhenatGabimException("ID nuk mund te jete e zbrazet.");
 
-        // Inicializimi i vlerave
+        if (emri == null || emri.trim().isEmpty())
+            throw new TeDhenatGabimException("Emri nuk mund te jete i zbrazet.");
+
+        if (mbiemri == null || mbiemri.trim().isEmpty())
+            throw new TeDhenatGabimException("Mbiemri nuk mund te jete i zbrazet.");
+
+        if (email == null || !email.contains("@"))
+            throw new TeDhenatGabimException("Email-i nuk eshte valid.");
+
         this.idKlienti = idKlienti;
         this.emri = emri;
         this.mbiemri = mbiemri;
         this.email = email;
     }
 }
-
-

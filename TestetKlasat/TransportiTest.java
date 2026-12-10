@@ -1,28 +1,28 @@
+import agjencia.agjencia.JsonConverterTransportet;
 import agjencia.transportet.Aeroplani;
 import agjencia.transportet.Autobusi;
-
 import java.time.LocalDateTime;
 
 public class TransportiTest {
     public static void main(String[] args) {
-        // Data e nisjes vendoset në të ardhmen për të kaluar validimet
-        LocalDateTime dataArdhshme = LocalDateTime.now().plusDays(2);
+        LocalDateTime orari = LocalDateTime.now().plusDays(2);
 
-        try {
-            // Testimi i Autobusit me emërtim të saktë
-            Autobusi autobus = new Autobusi("Prishtinë", "Tiranë", dataArdhshme, 50);
-            System.out.println(" agjencia.transportet.Autobusi u krijua me sukses!");
-            System.out.println("Lloji: " + autobus.llojiTransportit + " | Numri i ulëseve: " + autobus.getNumriUleseve());
+        // 1. Testimi për Aeroplanin (Objekt <-> JSON)
+        Aeroplani aeroplani1 = new Aeroplani("Prishtinë", "Zürich", orari, "Swiss Air");
+        String aeroplaniJson = JsonConverterTransportet.neJson(aeroplani1);
+        System.out.println("=== AEROPLANI NË JSON ===");
+        System.out.println(aeroplaniJson);
 
-            System.out.println("----------------------------------------");
+        Aeroplani aeroplani2 = JsonConverterTransportet.ngaJson(aeroplaniJson, Aeroplani.class);
+        System.out.println("U kthye nga JSON -> Kompania: " + aeroplani2.getKompaniaFluturimit() + "\n");
 
-            // Testimi i Aeroplanit
-            Aeroplani aeroplan = new Aeroplani("Shkup", "Zvicër", dataArdhshme, "Austrian Airlines");
-            System.out.println("agjencia.transportet.Aeroplani u krijua me sukses!");
-            System.out.println("Lloji: " + aeroplan.llojiTransportit + " | Kompania: " + aeroplan.getKompaniaFluturimit());
+        // 2. Testimi për Autobusin (Objekt <-> JSON)
+        Autobusi autobusi1 = new Autobusi("Prishtinë", "Tiranë", orari, 50);
+        String autobusiJson = JsonConverterTransportet.neJson(autobusi1);
+        System.out.println("=== AUTOBUSI NË JSON ===");
+        System.out.println(autobusiJson);
 
-        } catch (IllegalArgumentException e) {
-            System.out.println(" Gabim gjatë validimit: " + e.getMessage());
-        }
+        Autobusi autobusi2 = JsonConverterTransportet.ngaJson(autobusiJson, Autobusi.class);
+        System.out.println("U kthye nga JSON -> Numri i ulëseve: " + autobusi2.getNumriUleseve());
     }
 }
