@@ -1,6 +1,4 @@
-
-
-import agjencia.JsonConverterTransportet;
+import agjencia.agjencia.JsonConverterTransportet;
 import agjencia.transportet.Aeroplani;
 import agjencia.transportet.Autobusi;
 import java.time.LocalDateTime;

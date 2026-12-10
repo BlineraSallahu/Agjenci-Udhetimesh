@@ -1,38 +1,58 @@
-package agjencia;
+package agjencia.agjencia;
 
-import com.google.gson.*;
-import java.lang.reflect.Type;
+import agjencia.transportet.Aeroplani;
+import agjencia.transportet.Autobusi;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class JsonConverterTransportet {
 
-    private static final DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
-
-    private static final Gson gson = new GsonBuilder()
-            .setPrettyPrinting()
-            .registerTypeAdapter(LocalDateTime.class, new JsonSerializer<LocalDateTime>() {
-                @Override
-                public JsonElement serialize(LocalDateTime src, Type typeOfSrc, JsonSerializationContext context) {
-                    return new JsonPrimitive(formatter.format(src));
-                }
-            })
-            .registerTypeAdapter(LocalDateTime.class, new JsonDeserializer<LocalDateTime>() {
-                @Override
-                public LocalDateTime deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-                    return LocalDateTime.parse(json.getAsString(), formatter);
-                }
-            })
-            .create();
-
-    // Konverton Objekt -> JSON
-    public static String neJson(Object objekti) {
-        return gson.toJson(objekti);
+    public static String neJson(Object obj) {
+        if (obj instanceof Aeroplani a) {
+            return "{\n" +
+                    "  \"llojiTransportit\": \"" + a.getLlojiTransportit() + "\",\n" +
+                    "  \"nisja\": \"" + a.getNisja() + "\",\n" +
+                    "  \"destinacioni\": \"" + a.getDestinacioni() + "\",\n" +
+                    "  \"orariNisjes\": \"" + a.getOrariNisjes() + "\",\n" +
+                    "  \"kompaniaFluturimit\": \"" + a.getKompaniaFluturimit() + "\"\n" +
+                    "}";
+        } else if (obj instanceof Autobusi b) {
+            return "{\n" +
+                    "  \"llojiTransportit\": \"" + b.getLlojiTransportit() + "\",\n" +
+                    "  \"nisja\": \"" + b.getNisja() + "\",\n" +
+                    "  \"destinacioni\": \"" + b.getDestinacioni() + "\",\n" +
+                    "  \"orariNisjes\": \"" + b.getOrariNisjes() + "\",\n" +
+                    "  \"numriUleseve\": " + b.getNumriUleseve() + "\n" +
+                    "}";
+        }
+        throw new IllegalArgumentException("Tip i panjohur transporti për konvertim në JSON.");
     }
 
-    // Konverton JSON -> Objekt
     public static <T> T ngaJson(String json, Class<T> klasa) {
-        return gson.fromJson(json, klasa);
+        String nisja = nxirrVlerenString(json, "nisja");
+        String destinacioni = nxirrVlerenString(json, "destinacioni");
+        LocalDateTime orari = LocalDateTime.parse(nxirrVlerenString(json, "orariNisjes"));
+
+        if (klasa == Aeroplani.class) {
+            String kompania = nxirrVlerenString(json, "kompaniaFluturimit");
+            return klasa.cast(new Aeroplani(nisja, destinacioni, orari, kompania));
+        } else if (klasa == Autobusi.class) {
+            int uleset = nxirrVlerenInt(json, "numriUleseve");
+            return klasa.cast(new Autobusi(nisja, destinacioni, orari, uleset));
+        }
+        throw new IllegalArgumentException("Tip i panjohur klase: " + klasa.getName());
+    }
+
+    private static String nxirrVlerenString(String json, String celesi) {
+        Pattern p = Pattern.compile("\"" + celesi + "\"\\s*:\\s*\"([^\"]*)\"");
+        Matcher m = p.matcher(json);
+        return m.find() ? m.group(1) : "";
+    }
+
+    private static int nxirrVlerenInt(String json, String celesi) {
+        Pattern p = Pattern.compile("\"" + celesi + "\"\\s*:\\s*(\\d+)");
+        Matcher m = p.matcher(json);
+        return m.find() ? Integer.parseInt(m.group(1)) : 0;
     }
 }
-
