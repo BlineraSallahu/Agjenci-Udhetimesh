@@ -1,0 +1,654 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict 8NPWiXVrf44zh2mMUnPHId0MpCWIHDJ6irvaopsxA9e3uDWte8jdAh5qPNLn4jl
+
+-- Dumped from database version 18.6
+-- Dumped by pg_dump version 18.6
+
+-- Started on 2026-12-12 14:50:45
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 224 (class 1259 OID 16750)
+-- Name: hoteli; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.hoteli (
+    id_hoteli integer NOT NULL,
+    emri character varying(30) NOT NULL,
+    lokacioni character varying(30) NOT NULL,
+    kategoria integer NOT NULL
+);
+
+
+ALTER TABLE public.hoteli OWNER TO postgres;
+
+--
+-- TOC entry 223 (class 1259 OID 16749)
+-- Name: hoteli_id_hoteli_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.hoteli_id_hoteli_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.hoteli_id_hoteli_seq OWNER TO postgres;
+
+--
+-- TOC entry 5081 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: hoteli_id_hoteli_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.hoteli_id_hoteli_seq OWNED BY public.hoteli.id_hoteli;
+
+
+--
+-- TOC entry 220 (class 1259 OID 16725)
+-- Name: klienti; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.klienti (
+    id_klienti integer NOT NULL,
+    emri character varying(30) NOT NULL,
+    mbiemri character varying(30) NOT NULL,
+    email character varying(50) NOT NULL,
+    telefoni character varying(20) NOT NULL
+);
+
+
+ALTER TABLE public.klienti OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 16724)
+-- Name: klienti_id_klienti_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.klienti_id_klienti_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.klienti_id_klienti_seq OWNER TO postgres;
+
+--
+-- TOC entry 5082 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: klienti_id_klienti_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.klienti_id_klienti_seq OWNED BY public.klienti.id_klienti;
+
+
+--
+-- TOC entry 232 (class 1259 OID 16825)
+-- Name: pagesa; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.pagesa (
+    id_pagesa integer NOT NULL,
+    id_rezervimi integer NOT NULL,
+    shuma numeric(10,2) NOT NULL,
+    data_pageses date NOT NULL,
+    menyra_pageses character varying(20) NOT NULL,
+    statusi character varying(20) NOT NULL
+);
+
+
+ALTER TABLE public.pagesa OWNER TO postgres;
+
+--
+-- TOC entry 231 (class 1259 OID 16824)
+-- Name: pagesa_id_pagesa_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.pagesa_id_pagesa_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.pagesa_id_pagesa_seq OWNER TO postgres;
+
+--
+-- TOC entry 5083 (class 0 OID 0)
+-- Dependencies: 231
+-- Name: pagesa_id_pagesa_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.pagesa_id_pagesa_seq OWNED BY public.pagesa.id_pagesa;
+
+
+--
+-- TOC entry 222 (class 1259 OID 16739)
+-- Name: puntori; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.puntori (
+    id_puntori integer NOT NULL,
+    emri character varying(30) NOT NULL,
+    mbiemri character varying(30) NOT NULL,
+    pozita character varying(30) NOT NULL
+);
+
+
+ALTER TABLE public.puntori OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 16738)
+-- Name: puntori_id_puntori_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.puntori_id_puntori_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.puntori_id_puntori_seq OWNER TO postgres;
+
+--
+-- TOC entry 5084 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: puntori_id_puntori_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.puntori_id_puntori_seq OWNED BY public.puntori.id_puntori;
+
+
+--
+-- TOC entry 230 (class 1259 OID 16797)
+-- Name: rezervimi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.rezervimi (
+    id_rezervimi integer NOT NULL,
+    id_klienti integer NOT NULL,
+    id_udhetimi integer NOT NULL,
+    id_puntori integer,
+    data_rezervimit date NOT NULL,
+    numri_personave integer NOT NULL,
+    statusi character varying(20) NOT NULL
+);
+
+
+ALTER TABLE public.rezervimi OWNER TO postgres;
+
+--
+-- TOC entry 229 (class 1259 OID 16796)
+-- Name: rezervimi_id_rezervimi_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.rezervimi_id_rezervimi_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.rezervimi_id_rezervimi_seq OWNER TO postgres;
+
+--
+-- TOC entry 5085 (class 0 OID 0)
+-- Dependencies: 229
+-- Name: rezervimi_id_rezervimi_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.rezervimi_id_rezervimi_seq OWNED BY public.rezervimi.id_rezervimi;
+
+
+--
+-- TOC entry 226 (class 1259 OID 16761)
+-- Name: transporti; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.transporti (
+    id_transporti integer NOT NULL,
+    lloji character varying(30) NOT NULL,
+    kompania character varying(30) NOT NULL,
+    ora_nisjes character varying(20) NOT NULL
+);
+
+
+ALTER TABLE public.transporti OWNER TO postgres;
+
+--
+-- TOC entry 225 (class 1259 OID 16760)
+-- Name: transporti_id_transporti_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.transporti_id_transporti_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.transporti_id_transporti_seq OWNER TO postgres;
+
+--
+-- TOC entry 5086 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: transporti_id_transporti_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.transporti_id_transporti_seq OWNED BY public.transporti.id_transporti;
+
+
+--
+-- TOC entry 228 (class 1259 OID 16772)
+-- Name: udhetimi; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.udhetimi (
+    id_udhetimi integer NOT NULL,
+    destinacioni character varying(30) NOT NULL,
+    data_nisjes date NOT NULL,
+    data_kthimit date NOT NULL,
+    cmimi numeric(10,2) NOT NULL,
+    vende_te_lira integer NOT NULL,
+    id_hoteli integer NOT NULL,
+    id_transporti integer NOT NULL
+);
+
+
+ALTER TABLE public.udhetimi OWNER TO postgres;
+
+--
+-- TOC entry 227 (class 1259 OID 16771)
+-- Name: udhetimi_id_udhetimi_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.udhetimi_id_udhetimi_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.udhetimi_id_udhetimi_seq OWNER TO postgres;
+
+--
+-- TOC entry 5087 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: udhetimi_id_udhetimi_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.udhetimi_id_udhetimi_seq OWNED BY public.udhetimi.id_udhetimi;
+
+
+--
+-- TOC entry 4888 (class 2604 OID 16753)
+-- Name: hoteli id_hoteli; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.hoteli ALTER COLUMN id_hoteli SET DEFAULT nextval('public.hoteli_id_hoteli_seq'::regclass);
+
+
+--
+-- TOC entry 4886 (class 2604 OID 16728)
+-- Name: klienti id_klienti; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.klienti ALTER COLUMN id_klienti SET DEFAULT nextval('public.klienti_id_klienti_seq'::regclass);
+
+
+--
+-- TOC entry 4892 (class 2604 OID 16828)
+-- Name: pagesa id_pagesa; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.pagesa ALTER COLUMN id_pagesa SET DEFAULT nextval('public.pagesa_id_pagesa_seq'::regclass);
+
+
+--
+-- TOC entry 4887 (class 2604 OID 16742)
+-- Name: puntori id_puntori; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.puntori ALTER COLUMN id_puntori SET DEFAULT nextval('public.puntori_id_puntori_seq'::regclass);
+
+
+--
+-- TOC entry 4891 (class 2604 OID 16800)
+-- Name: rezervimi id_rezervimi; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.rezervimi ALTER COLUMN id_rezervimi SET DEFAULT nextval('public.rezervimi_id_rezervimi_seq'::regclass);
+
+
+--
+-- TOC entry 4889 (class 2604 OID 16764)
+-- Name: transporti id_transporti; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.transporti ALTER COLUMN id_transporti SET DEFAULT nextval('public.transporti_id_transporti_seq'::regclass);
+
+
+--
+-- TOC entry 4890 (class 2604 OID 16775)
+-- Name: udhetimi id_udhetimi; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.udhetimi ALTER COLUMN id_udhetimi SET DEFAULT nextval('public.udhetimi_id_udhetimi_seq'::regclass);
+
+
+--
+-- TOC entry 5067 (class 0 OID 16750)
+-- Dependencies: 224
+-- Data for Name: hoteli; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.hoteli (id_hoteli, emri, lokacioni, kategoria) FROM stdin;
+1	Hotel Grand	Antalya	5
+2	Hotel Adriatik	Durres	4
+\.
+
+
+--
+-- TOC entry 5063 (class 0 OID 16725)
+-- Dependencies: 220
+-- Data for Name: klienti; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.klienti (id_klienti, emri, mbiemri, email, telefoni) FROM stdin;
+1	Arben	Krasniqi	arben.krasniqi@email.com	044111222
+2	Blerina	Gashi	blerina.gashi@email.com	049333444
+\.
+
+
+--
+-- TOC entry 5075 (class 0 OID 16825)
+-- Dependencies: 232
+-- Data for Name: pagesa; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.pagesa (id_pagesa, id_rezervimi, shuma, data_pageses, menyra_pageses, statusi) FROM stdin;
+1	1	1300.00	2026-06-15	KARTE	E_PAGUAR
+2	2	540.00	2026-06-20	PARA	NE_PRITJE
+\.
+
+
+--
+-- TOC entry 5065 (class 0 OID 16739)
+-- Dependencies: 222
+-- Data for Name: puntori; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.puntori (id_puntori, emri, mbiemri, pozita) FROM stdin;
+1	Driton	Berisha	Agjent Shitjes
+2	Era	Hoxha	Menaxhere
+\.
+
+
+--
+-- TOC entry 5073 (class 0 OID 16797)
+-- Dependencies: 230
+-- Data for Name: rezervimi; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.rezervimi (id_rezervimi, id_klienti, id_udhetimi, id_puntori, data_rezervimit, numri_personave, statusi) FROM stdin;
+1	1	1	1	2026-06-15	2	KONFIRMUAR
+2	2	2	1	2026-06-20	3	NE_PRITJE
+\.
+
+
+--
+-- TOC entry 5069 (class 0 OID 16761)
+-- Dependencies: 226
+-- Data for Name: transporti; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.transporti (id_transporti, lloji, kompania, ora_nisjes) FROM stdin;
+1	Aeroplan	Turkish Airlines	08:30
+2	Autobus	Sharr Travel	06:00
+\.
+
+
+--
+-- TOC entry 5071 (class 0 OID 16772)
+-- Dependencies: 228
+-- Data for Name: udhetimi; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.udhetimi (id_udhetimi, destinacioni, data_nisjes, data_kthimit, cmimi, vende_te_lira, id_hoteli, id_transporti) FROM stdin;
+1	Antalya	2026-07-10	2026-07-17	650.00	25	1	1
+2	Durres	2026-08-01	2026-08-06	180.00	40	2	2
+\.
+
+
+--
+-- TOC entry 5088 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: hoteli_id_hoteli_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.hoteli_id_hoteli_seq', 2, true);
+
+
+--
+-- TOC entry 5089 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: klienti_id_klienti_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.klienti_id_klienti_seq', 2, true);
+
+
+--
+-- TOC entry 5090 (class 0 OID 0)
+-- Dependencies: 231
+-- Name: pagesa_id_pagesa_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.pagesa_id_pagesa_seq', 2, true);
+
+
+--
+-- TOC entry 5091 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: puntori_id_puntori_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.puntori_id_puntori_seq', 2, true);
+
+
+--
+-- TOC entry 5092 (class 0 OID 0)
+-- Dependencies: 229
+-- Name: rezervimi_id_rezervimi_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.rezervimi_id_rezervimi_seq', 2, true);
+
+
+--
+-- TOC entry 5093 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: transporti_id_transporti_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.transporti_id_transporti_seq', 2, true);
+
+
+--
+-- TOC entry 5094 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: udhetimi_id_udhetimi_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.udhetimi_id_udhetimi_seq', 2, true);
+
+
+--
+-- TOC entry 4900 (class 2606 OID 16759)
+-- Name: hoteli hoteli_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.hoteli
+    ADD CONSTRAINT hoteli_pkey PRIMARY KEY (id_hoteli);
+
+
+--
+-- TOC entry 4894 (class 2606 OID 16737)
+-- Name: klienti klienti_email_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.klienti
+    ADD CONSTRAINT klienti_email_key UNIQUE (email);
+
+
+--
+-- TOC entry 4896 (class 2606 OID 16735)
+-- Name: klienti klienti_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.klienti
+    ADD CONSTRAINT klienti_pkey PRIMARY KEY (id_klienti);
+
+
+--
+-- TOC entry 4908 (class 2606 OID 16836)
+-- Name: pagesa pagesa_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.pagesa
+    ADD CONSTRAINT pagesa_pkey PRIMARY KEY (id_pagesa);
+
+
+--
+-- TOC entry 4898 (class 2606 OID 16748)
+-- Name: puntori puntori_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.puntori
+    ADD CONSTRAINT puntori_pkey PRIMARY KEY (id_puntori);
+
+
+--
+-- TOC entry 4906 (class 2606 OID 16808)
+-- Name: rezervimi rezervimi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.rezervimi
+    ADD CONSTRAINT rezervimi_pkey PRIMARY KEY (id_rezervimi);
+
+
+--
+-- TOC entry 4902 (class 2606 OID 16770)
+-- Name: transporti transporti_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.transporti
+    ADD CONSTRAINT transporti_pkey PRIMARY KEY (id_transporti);
+
+
+--
+-- TOC entry 4904 (class 2606 OID 16785)
+-- Name: udhetimi udhetimi_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.udhetimi
+    ADD CONSTRAINT udhetimi_pkey PRIMARY KEY (id_udhetimi);
+
+
+--
+-- TOC entry 4914 (class 2606 OID 16837)
+-- Name: pagesa pagesa_id_rezervimi_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.pagesa
+    ADD CONSTRAINT pagesa_id_rezervimi_fkey FOREIGN KEY (id_rezervimi) REFERENCES public.rezervimi(id_rezervimi);
+
+
+--
+-- TOC entry 4911 (class 2606 OID 16809)
+-- Name: rezervimi rezervimi_id_klienti_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.rezervimi
+    ADD CONSTRAINT rezervimi_id_klienti_fkey FOREIGN KEY (id_klienti) REFERENCES public.klienti(id_klienti);
+
+
+--
+-- TOC entry 4912 (class 2606 OID 16819)
+-- Name: rezervimi rezervimi_id_puntori_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.rezervimi
+    ADD CONSTRAINT rezervimi_id_puntori_fkey FOREIGN KEY (id_puntori) REFERENCES public.puntori(id_puntori);
+
+
+--
+-- TOC entry 4913 (class 2606 OID 16814)
+-- Name: rezervimi rezervimi_id_udhetimi_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.rezervimi
+    ADD CONSTRAINT rezervimi_id_udhetimi_fkey FOREIGN KEY (id_udhetimi) REFERENCES public.udhetimi(id_udhetimi);
+
+
+--
+-- TOC entry 4909 (class 2606 OID 16786)
+-- Name: udhetimi udhetimi_id_hoteli_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.udhetimi
+    ADD CONSTRAINT udhetimi_id_hoteli_fkey FOREIGN KEY (id_hoteli) REFERENCES public.hoteli(id_hoteli);
+
+
+--
+-- TOC entry 4910 (class 2606 OID 16791)
+-- Name: udhetimi udhetimi_id_transporti_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.udhetimi
+    ADD CONSTRAINT udhetimi_id_transporti_fkey FOREIGN KEY (id_transporti) REFERENCES public.transporti(id_transporti);
+
+
+-- Completed on 2026-12-12 14:50:45
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict 8NPWiXVrf44zh2mMUnPHId0MpCWIHDJ6irvaopsxA9e3uDWte8jdAh5qPNLn4jl
+
