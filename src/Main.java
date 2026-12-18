@@ -1,13 +1,26 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import agjencia.klientet.Klienti;
+import agjencia.klientet.KlientiRepository;
+import agjencia.klientet.KlientiStandard;
+import java.sql.SQLException;
+import java.util.Optional;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+        KlientiRepository repo = new KlientiRepository();
+
+        try {
+            // 1. Lexon klientin me ID 1 (Arben Krasniqi) nga databaza
+            Optional<Klienti> klienti1 = repo.findById(1);
+            System.out.println("Gjetur nga DB: " + klienti1.orElse(null));
+
+            // 2. Ruan një klient të ri në databazë
+            Klienti iRi = new KlientiStandard("0", "Luan", "Morina", "luan.morina@email.com");
+            Klienti iRuajtur = repo.save(iRi);
+            System.out.println("U ruajt me sukses me ID: " + iRuajtur.getIdKlienti());
+
+        } catch (SQLException e) {
+            System.err.println("Gabim me databazen: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }

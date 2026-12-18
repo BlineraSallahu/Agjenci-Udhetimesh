@@ -1,4 +1,3 @@
-
 package agjencia.klientet;
 
 import agjencia.exceptions.TeDhenatGabimException;
@@ -30,4 +29,35 @@ public class Klienti {
         this.mbiemri = mbiemri;
         this.email = email;
     }
+
+    public String getIdKlienti() {
+        return idKlienti;
+    }
+
+    public void setIdKlienti(String idKlienti) {
+        this.idKlienti = idKlienti;
+    }
+
+    public String getEmri() {
+        return emri;
+    }
+
+    public String getMbiemri() {
+        return mbiemri;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    @Override
+    public String toString() {
+        return "Klienti{" +
+                "idKlienti='" + idKlienti + '\'' +
+                ", emri='" + emri + '\'' +
+                ", mbiemri='" + mbiemri + '\'' +
+                ", email='" + email + '\'' +
+                '}';
+    }
 }
+
